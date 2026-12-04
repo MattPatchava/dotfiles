@@ -112,3 +112,16 @@ shopt -s cdspell        # minor typo correction for cd
 # Package managers
 [[ ":$PATH:" != *":$HOME/.cargo/bin:"* ]] && export PATH="$HOME/.cargo/bin:$PATH"
 export PATH=/usr/local/xforms-1.0.90/bin:$PATH
+export PATH=/snap/bin:$PATH
+
+# opencode
+export PATH=/home/matt.patchava@canonical.com/.opencode/bin:$PATH
+
+export LS_COLORS="$(vivid generate ansi)"
+export LESS='-R'
+export CLICOLOR_FORCE=1
+export FORCE_COLOR=1
+export CARGO_TERM_COLOR=always
+export BAT_THEME=ansi
+
+export XCURSOR_PATH=/usr/share/icons/whiteglass

@@ -70,15 +70,17 @@ copy() {
 }
 
 alias c=copy
+alias tree='tree --charset=ascii'
 
 case $(hostname) in
-    caitlinbarker-MacBookPro9-2)  HOST_COLOR='\[\e[38;5;198m\]' ;;    # Hot pink
-    ferris)       HOST_COLOR='\[\e[1;38;5;28m\]' ;;                   # Sky blue
-    gopher)       HOST_COLOR='\[\e[1;38;5;25m\]' ;;                     # Royal blue
-    t42)          HOST_COLOR='\[\e[38;5;30m\]' ;;                     # Dark teal
-    gentoo)       HOST_COLOR='\[\e[38;5;93m\]' ;;                     # Deep purple
-    tux)          HOST_COLOR='\[\e[1;38;5;93m\]' ;;                     # Deep purple
-    *)            HOST_COLOR='\[\e[0m\]' ;;                           # No color fallback
+    caitlinbarker-MacBookPro9-2)  HOST_COLOR='\[\e[31m\]'   ;;  # red
+    ferris)                       HOST_COLOR='\[\e[32m\]'   ;;  # green
+    gentoo)                       HOST_COLOR='\[\e[1;35m\]' ;;  # bold magenta
+    gopher)                       HOST_COLOR='\[\e[34m\]'   ;;  # blue
+    kit)                          HOST_COLOR='\[\e[35m\]'   ;;  # magenta
+    t42)                          HOST_COLOR='\[\e[36m\]'   ;;  # cyan
+    tux)                          HOST_COLOR='\[\e[1;34m\]' ;;  # bold blue
+    *)                            HOST_COLOR='\[\e[0m\]'    ;;  # default colour
 esac
 
 # Trim the working directory to last 3 components

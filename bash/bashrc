@@ -61,6 +61,8 @@ if command -v bat &>/dev/null; then
 fi
 
 alias gs='git status'
+alias gb='git branch'
+alias gss='git status -s'
 alias gdb='gdb -q'
 
 copy() {

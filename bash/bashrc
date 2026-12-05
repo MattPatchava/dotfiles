@@ -45,7 +45,7 @@ glow() {
 
 alias clear='printf "\033[2J\033[3J\033[H"'
 command -v eza &>/dev/null && alias ls='eza'
-command -v eza &>/dev/null && alias ll='eza -lg --group-directories-first --sort=ext'
+command -v eza &>/dev/null && alias ll='EZA_COLORS="uu=0:gu=0:da=0" eza -lgn --group-directories-first --sort=ext --time-style="+%d %b %H:%M" --color=always'
 
 if command -v bat &>/dev/null; then
     unalias cat 2>/dev/null

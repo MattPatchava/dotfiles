@@ -1,0 +1,97 @@
+set tabstop=4       " Number of spaces that a <Tab> in the file counts for
+set shiftwidth=4    " Number of spaces to use for each step of (auto)indent
+set expandtab       " Converts tabs to spaces
+set textwidth=72
+set autoindent
+set formatoptions+=n
+set number
+set nohlsearch
+set timeoutlen=300 " Reduces delay when switching modes
+set title
+set titlestring=%{expand('%:p')}
+set tags=./tags;,tags
+syntax enable
+packadd matchit
+filetype plugin indent on
+
+let g:html_use_css = 0
+
+command! ToHtmlClean
+    \ set nonumber |
+    \ TOhtml |
+    \ set number |
+    \ let s:f = expand('%:p') |
+    \ w |
+    \ exe '!fix_html ' . shellescape(s:f, 1) |
+    \ exe '!firefox ' . shellescape(s:f, 1) |
+    \ bd
+
+call plug#begin()
+Plug 'ojroques/vim-oscyank', {'branch': 'main'}
+"
+" General
+Plug 'sainnhe/everforest'
+Plug 'jiangmiao/auto-pairs'
+Plug 'junegunn/fzf'
+Plug 'junegunn/fzf.vim'
+Plug 'tpope/vim-commentary'
+Plug 'tpope/vim-surround'
+"
+" C / C++
+Plug 'bfrg/vim-cpp-modern'
+"
+" Rust
+Plug 'rust-lang/rust.vim'
+let g:rustfmt_autosave = 1
+"
+" Go
+" Plug 'fatih/vim-go'
+let g:go_gopls_enabled = 0
+let g:go_def_mapping_enabled = 0
+"
+" Config
+Plug 'stephpy/vim-yaml'
+Plug 'cespare/vim-toml'
+
+Plug 'kaarmu/typst.vim'
+
+call plug#end()
+augroup TypstColors
+  autocmd!
+  " headings: bold magenta
+  autocmd Syntax typst highlight typstMarkupHeading ctermfg=5 cterm=bold
+  " list markers (- and +), terms: bold blue
+  autocmd Syntax typst highlight typstMarkupBulletList ctermfg=4 cterm=bold
+  autocmd Syntax typst highlight typstMarkupEnumList   ctermfg=4 cterm=bold
+  " labels and references: blue
+  autocmd Syntax typst highlight typstMarkupLabel      ctermfg=4
+  autocmd Syntax typst highlight typstMarkupRefMarker  ctermfg=4
+  " raw text and inline code: cyan
+  autocmd Syntax typst highlight typstMarkupRawInline  ctermfg=6
+  autocmd Syntax typst highlight typstMarkupRawBlock   ctermfg=6
+augroup END
+
+
+let g:AutoPairsDisabledFiletypes = []
+
+" OSC52 yank - works locally and over SSH (Alacritty)
+if has('autocmd')
+  augroup OscYank
+    autocmd!
+    autocmd TextYankPost *
+          \ if v:event.operator is# 'y' && (empty(v:event.regname) || v:event.regname is# '+') |
+          \   silent! execute 'OSCYankReg +' |
+          \ endif
+  augroup END
+endif
+
+" Clipboard provider: load the module matching the display server.
+" resolve() is needed because ~/.vimrc is a symlink into this repo.
+let s:vimrc_dir = fnamemodify(resolve(expand('<sfile>')), ':p:h')
+if exists('$WAYLAND_DISPLAY')
+  execute 'source' s:vimrc_dir . '/wayland.vim'
+elseif exists('$DISPLAY')
+  execute 'source' s:vimrc_dir . '/x11.vim'
+endif
+
+highlight ErrorMsg ctermfg=1 ctermbg=NONE cterm=bold

@@ -12,6 +12,7 @@ IMAPStore posteo-remote
 Account posteo
 
 MaildirStore posteo-local
+SubFolders Verbatim
 Path ~/Mail/
 Inbox ~/Mail/INBOX
 

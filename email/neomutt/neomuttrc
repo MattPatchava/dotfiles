@@ -6,6 +6,7 @@ set from = "mattpatchava@posteo.com"
 set sendmail = "/usr/bin/msmtp -a default"
 set mbox_type = Maildir
 set folder = ~/Mail
+mailboxes `find ~/Mail -type d -name cur -printf '%h\n' | sort | tr '\n' ' '`
 set spoolfile = ~/Mail/INBOX
 set record = =Sent
 set postponed = =Drafts
@@ -14,3 +15,7 @@ set mailcap_path = ~/.mailcap
 
 set sort = threads
 set sort_aux = reverse-last-date-received
+
+set sidebar_visible
+set sidebar_short_path
+set mail_check_stats

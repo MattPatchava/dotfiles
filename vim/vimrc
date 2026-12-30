@@ -1,61 +1,60 @@
+" --- Settings ---
+
 set tabstop=4       " Number of spaces that a <Tab> in the file counts for
 set shiftwidth=4    " Number of spaces to use for each step of (auto)indent
 set expandtab       " Converts tabs to spaces
-set textwidth=72
+set textwidth=60
 set autoindent
 set formatoptions+=n
 set number
 set nohlsearch
+set scrolloff=2
 set timeoutlen=300 " Reduces delay when switching modes
+set hidden
 set title
 set titlestring=%{expand('%:p')}
 set tags=./tags;,tags
+set wildmenu
+set wildmode=longest:full,full
 syntax enable
 packadd matchit
 filetype plugin indent on
 
+" --- HTML export ---
+
 let g:html_use_css = 0
 
+" :ToHtmlClean - convert the buffer to HTML, clean it up with the
+" fix_html script, and preview it in Firefox.  The HTML goes to a
+" mktemp(1) file, not the working directory, so it also survives
+" vim's exit; the buffer is left untouched.
 command! ToHtmlClean
-    \ set nonumber |
+    \ let s:nu = &l:number |
+    \ setlocal nonumber |
     \ TOhtml |
-    \ set number |
-    \ let s:f = expand('%:p') |
-    \ w |
+    \ let s:f = trim(system('mktemp --suffix=.html')) |
+    \ exe 'w! ' . fnameescape(s:f) |
     \ exe '!fix_html ' . shellescape(s:f, 1) |
-    \ exe '!firefox ' . shellescape(s:f, 1) |
-    \ bd
+    \ exe '!firefox ' . shellescape(s:f, 1) . ' >/dev/null 2>&1 &' |
+    \ bd! |
+    \ let &l:number = s:nu
+
+" --- Plugins ---
 
 call plug#begin()
 Plug 'ojroques/vim-oscyank', {'branch': 'main'}
-"
-" General
-Plug 'sainnhe/everforest'
 Plug 'jiangmiao/auto-pairs'
 Plug 'junegunn/fzf'
 Plug 'junegunn/fzf.vim'
 Plug 'tpope/vim-commentary'
 Plug 'tpope/vim-surround'
-"
-" C / C++
 Plug 'bfrg/vim-cpp-modern'
-"
-" Rust
 Plug 'rust-lang/rust.vim'
 let g:rustfmt_autosave = 1
-"
-" Go
-" Plug 'fatih/vim-go'
-let g:go_gopls_enabled = 0
-let g:go_def_mapping_enabled = 0
-"
-" Config
-Plug 'stephpy/vim-yaml'
-Plug 'cespare/vim-toml'
-
 Plug 'kaarmu/typst.vim'
-
 call plug#end()
+
+" --- Typst colours ---
 augroup TypstColors
   autocmd!
   " headings: bold magenta
@@ -71,10 +70,7 @@ augroup TypstColors
   autocmd Syntax typst highlight typstMarkupRawBlock   ctermfg=6
 augroup END
 
-
-let g:AutoPairsDisabledFiletypes = []
-
-" OSC52 yank - works locally and over SSH (Alacritty)
+" OSC52 yank - works locally and over SSH
 if has('autocmd')
   augroup OscYank
     autocmd!
@@ -85,13 +81,24 @@ if has('autocmd')
   augroup END
 endif
 
-" Clipboard provider: load the module matching the display server.
-" resolve() is needed because ~/.vimrc is a symlink into this repo.
-let s:vimrc_dir = fnamemodify(resolve(expand('<sfile>')), ':p:h')
-if exists('$WAYLAND_DISPLAY')
-  execute 'source' s:vimrc_dir . '/wayland.vim'
-elseif exists('$DISPLAY')
-  execute 'source' s:vimrc_dir . '/x11.vim'
+" --- Clipboard ---
+
+if !exists('$WAYLAND_DISPLAY') && exists('$DISPLAY')
+  let g:clipboard = {
+    \ 'name': 'xclip',
+    \ 'copy':  {'+': ['xclip', '-selection', 'clipboard'], '*': ['xclip', '-selection', 'primary']},
+    \ 'paste': {'+': ['xclip', '-selection', 'clipboard', '-o'], '*': ['xclip', '-selection', 'primary', '-o']},
+    \ 'cache_enabled': 0,
+    \ }
+  set clipboard=unnamedplus
 endif
 
+" --- Highlights ---
+
 highlight ErrorMsg ctermfg=1 ctermbg=NONE cterm=bold
+
+" --- Modules ---
+
+" resolve() is needed because ~/.vimrc is a symlink into this repo.
+let s:vimrc_dir = fnamemodify(resolve(expand('<sfile>')), ':p:h')
+execute 'source' s:vimrc_dir . '/plugin/tablewrap.vim'

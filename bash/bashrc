@@ -64,6 +64,7 @@ alias gs='git status'
 alias gb='git branch'
 alias gss='git status -s'
 alias gdb='gdb -q'
+alias ip='ip --color=always'
 
 copy() {
     printf "\033]52;c;%s\a" "$(base64 | tr -d '\n')"

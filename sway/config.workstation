@@ -43,7 +43,7 @@ bindsym $mod+Tab workspace back_and_forth
 ### Output configuration
 #
 # Default wallpaper (more resolutions are available in /usr/share/backgrounds/sway/)
-output * bg /home/mattpatchava/images/wallpapers/positive.jpg fill
+output * bg $HOME/images/wallpapers/wallpaper fill
 #
 # Example configuration:
 #

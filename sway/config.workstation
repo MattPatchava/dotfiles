@@ -262,7 +262,8 @@ bindsym $mod+r mode "resize"
     bindsym --locked XF86MonBrightnessUp exec ddcutil --bus 4 setvcp 10 + 1
 
     # Special key to take a screenshot with grim
-    bindsym Print exec grim
+    bindsym Ctrl+Shift+5 exec grim
+    bindsym Ctrl+Shift+4 exec sh -c 'grim -g "$(slurp)" ~/pics/screenshots/$(date +%Y-%m-%d_%H-%M-%S).png'
 
 #
 # Status Bar:
